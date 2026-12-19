@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookVerse | Online Book Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f8f7f4;
+    color: #222;
+}
+
+header {
+    background: #172b3a;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #e6b86a;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #e6b86a;
+}
+
+.hero {
+    min-height: 420px;
+    padding: 90px 8%;
+    background: linear-gradient(110deg, #172b3a, #36566b);
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #ddd;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #e6b86a;
+    color: #172b3a;
+    padding: 13px 28px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+    color: #172b3a;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.category {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px #00000010;
+    font-weight: bold;
+}
+
+.category span {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+}
+
+.book-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000012;
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-7px);
+}
+
+.book-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.book-info {
+    padding: 20px;
+}
+
+.book-info h3 {
+    margin-bottom: 8px;
+}
+
+.book-info p {
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.price {
+    color: #bd842d;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.book-info button {
+    width: 100%;
+}
+
+.banner {
+    background: #e9dfcf;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.banner h2 {
+    color: #172b3a;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+footer {
+    background: #172b3a;
+    color: white;
+    padding: 35px 8%;
+    text-align: center;
+    line-height: 2;
+}
+
+.cart {
+    color: #e6b86a;
+    font-weight: bold;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 8px;
+        display: inline-block;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📚 BookVerse</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#books">Books</a>
+        <a href="#contact">Contact</a>
+        <a href="#books" class="cart">🛒 Cart: <span id="cart">0</span></a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Discover Your Next Favourite Book</h1>
+        <p>
+            Explore thousands of amazing books.
+            Read more, learn more and discover a new world
+            through every page.
+        </p>
+        <a href="#books" class="btn">Explore Books →</a>
+    </div>
+</section>
+
+<section class="section" id="categories">
+    <h2 class="section-title">Book Categories</h2>
+
+    <div class="categories">
+        <div class="category"><span>📖</span>Fiction</div>
+        <div class="category"><span>🧠</span>Self Help</div>
+        <div class="category"><span>💻</span>Technology</div>
+        <div class="category"><span>🔬</span>Science</div>
+        <div class="category"><span>📜</span>History</div>
+        <div class="category"><span>🎓</span>Education</div>
+    </div>
+</section>
+
+<section class="section" id="books">
+    <h2 class="section-title">Featured Books</h2>
+
+    <div class="books">
+
+        <div class="book-card">
+            <img src="https://covers.openlibrary.org/b/id/10521270-L.jpg" alt="Atomic Habits">
+            <div class="book-info">
+                <h3>Atomic Habits</h3>
+                <p>James Clear</p>
+                <div class="price">₹399</div>
+                <button class="btn" onclick="addCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <img src="https://covers.openlibrary.org/b/id/8231856-L.jpg" alt="The Alchemist">
+            <div class="book-info">
+                <h3>The Alchemist</h3>
+                <p>Paulo Coelho</p>
+                <div class="price">₹299</div>
+                <button class="btn" onclick="addCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <img src="https://covers.openlibrary.org/b/id/12547191-L.jpg" alt="Think and Grow Rich">
+            <div class="book-info">
+                <h3>Think and Grow Rich</h3>
+                <p>Napoleon Hill</p>
+                <div class="price">₹349</div>
+                <button class="btn" onclick="addCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="book-card">
+            <img src="https://covers.openlibrary.org/b/id/11153267-L.jpg" alt="Rich Dad Poor Dad">
+            <div class="book-info">
+                <h3>Rich Dad Poor Dad</h3>
+                <p>Robert Kiyosaki</p>
+                <div class="price">₹450</div>
+                <button class="btn" onclick="addCart()">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="banner">
+    <h2>Books Are A Uniquely Portable Magic</h2>
+    <p>Find inspiration, knowledge and imagination with BookVerse.</p>
+</section>
+
+<footer id="contact">
+    <h2>📚 BookVerse</h2>
+    <p>Your Favourite Online Book Store</p>
+    <p>Email: support@bookverse.com</p>
+    <p>© 2026 BookVerse. All Rights Reserved.</p>
+</footer>
+
+<script>
+let cartCount = 0;
+
+function addCart() {
+    cartCount++;
+    document.getElementById("cart").innerText = cartCount;
+    alert("Book added to cart successfully!");
+}
+</script>
+
+</body>
+</html>
